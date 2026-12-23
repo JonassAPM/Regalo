@@ -34,61 +34,74 @@
 }
 
 /* ==========================================================================
-   TEMAS POR PERSONA (Cada carta hereda la estructura y cambia su estilo)
+   TEMAS POR PERSONA (Cada carta tiene su propia personalidad dominante)
    ========================================================================== */
 
-/* 0224 · Gordita: Amarillo total (pastel + vibrante), fancy, Pinterest cool, tulipanes */
+/* 0224 · Gordita: Explosión amarilla (pastel + vibrante), Pinterest cool, tulipanes multicolor */
 body[data-theme="gordita"] {
-  --bg-page: #fef5c4;
-  --bg-pattern-color: rgba(202, 138, 4, 0.14);
-  --surface-card: #fffdf0;
+  --bg-page: #fde047;
+  --bg-pattern-color: rgba(161, 98, 7, 0.16);
+  --surface-card: #fffdf2;
   --surface-soft: #fef08a;
-  --text-primary: #261e06;
-  --text-secondary: #755b0b;
-  --border-color: #facc15;
-  --border-strong: #261e06;
-  --accent: #eab308;
+  --text-primary: #1f1703;
+  --text-secondary: #715605;
+  --border-color: #eab308;
+  --border-strong: #1f1703;
+  --accent: #f59e0b;
   --accent-contrast: #1f1703;
-  --accent-soft: rgba(250, 204, 21, 0.25);
-  --shadow-elevation: 0 6px 0 #eab308;
-  --shadow-hover: 0 8px 0 #eab308;
-  --shadow-active: 0 2px 0 #eab308;
+  --accent-soft: rgba(250, 204, 21, 0.3);
+  --shadow-elevation: 0 8px 0 #1f1703;
+  --shadow-hover: 0 10px 0 #1f1703;
+  --shadow-active: 0 2px 0 #1f1703;
+  background-image:
+    radial-gradient(circle at 12% 14%, #fef9c3 0%, transparent 32%),
+    radial-gradient(circle at 88% 18%, #fbbf24 0%, transparent 30%),
+    radial-gradient(circle at 84% 86%, #fef08a 0%, transparent 34%),
+    radial-gradient(circle at 15% 84%, #facc15 0%, transparent 28%);
 }
 
-/* 2402 · Mamá Myriam: Verde profundo sobrio + dorado elegante, coronas, maduro */
+/* 2402 · Mamá Myriam: Full verde profundo + detalles dorados por todos lados */
 body[data-theme="myriam"] {
-  --bg-page: #eef2ed;
-  --bg-pattern-color: rgba(27, 58, 45, 0.06);
-  --surface-card: #fafaf6;
-  --surface-soft: #e4ebe3;
-  --text-primary: #162820;
-  --text-secondary: #4c6256;
-  --border-color: #c5b070;
-  --border-strong: #1b3a2d;
-  --accent: #9a7b2c;
-  --accent-contrast: #ffffff;
-  --accent-soft: rgba(154, 123, 44, 0.14);
-  --shadow-elevation: 0 6px 0 #1b3a2d;
-  --shadow-hover: 0 8px 0 #1b3a2d;
-  --shadow-active: 0 2px 0 #1b3a2d;
+  --bg-page: #0c241a;
+  --bg-pattern-color: rgba(212, 175, 55, 0.12);
+  --surface-card: #123325;
+  --surface-soft: #184230;
+  --text-primary: #f6f0dc;
+  --text-secondary: #d5cbab;
+  --border-color: #d4af37;
+  --border-strong: #f3d97d;
+  --accent: #d4af37;
+  --accent-contrast: #0c241a;
+  --accent-soft: rgba(212, 175, 55, 0.18);
+  --shadow-elevation: 0 8px 0 #071610;
+  --shadow-hover: 0 10px 0 #071610;
+  --shadow-active: 0 2px 0 #071610;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 50% 100%, rgba(26, 77, 56, 0.65) 0%, transparent 55%);
 }
 
-/* 2423 · Lumi: Celeste pastel + Rapunzel (morado, rosado, cabello de oro, Pascal, sartén) */
+/* 2423 · Lumi: Cielo celeste pastel + Rapunzel (morado, rosado, oro brillante) */
 body[data-theme="lumi"] {
-  --bg-page: #dff1fc;
-  --bg-pattern-color: rgba(126, 34, 206, 0.08);
-  --surface-card: #fbf9ff;
+  --bg-page: #bfe7fb;
+  --bg-pattern-color: rgba(147, 51, 234, 0.11);
+  --surface-card: #fdfaff;
   --surface-soft: #f3e8ff;
-  --text-primary: #2d1b4e;
-  --text-secondary: #704b8e;
-  --border-color: #d8b4fe;
+  --text-primary: #3b1764;
+  --text-secondary: #7e4ca8;
+  --border-color: #c084fc;
   --border-strong: #7e22ce;
-  --accent: #9333ea;
+  --accent: #a855f7;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(236, 72, 153, 0.14);
-  --shadow-elevation: 0 6px 0 #c084fc;
-  --shadow-hover: 0 8px 0 #c084fc;
-  --shadow-active: 0 2px 0 #c084fc;
+  --accent-soft: rgba(236, 72, 153, 0.18);
+  --shadow-elevation: 0 8px 0 #7e22ce;
+  --shadow-hover: 0 10px 0 #7e22ce;
+  --shadow-active: 0 2px 0 #7e22ce;
+  background-image:
+    radial-gradient(circle at 14% 18%, rgba(253, 224, 71, 0.55) 0%, transparent 24%),
+    radial-gradient(circle at 86% 16%, rgba(244, 114, 182, 0.36) 0%, transparent 28%),
+    radial-gradient(circle at 82% 82%, rgba(168, 85, 247, 0.3) 0%, transparent 32%),
+    radial-gradient(circle at 18% 82%, rgba(251, 191, 36, 0.38) 0%, transparent 26%);
 }
 
 /* ==========================================================================
@@ -373,7 +386,24 @@ body {
     box-shadow 0.4s var(--ease-smooth);
 }
 
-/* Decoraciones temáticas dentro de cada carta */
+/* Esquinas y decoraciones temáticas dentro de cada carta */
+.letter-corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.corner-mark {
+  position: absolute;
+  display: inline-flex;
+  opacity: 0.92;
+}
+
+.corner-mark--tl { top: 14px; left: 14px; }
+.corner-mark--tr { top: 14px; right: 14px; }
+.corner-mark--bl { bottom: 14px; left: 14px; }
+.corner-mark--br { bottom: 14px; right: 14px; }
+
 .letter-decor {
   margin-bottom: 18px;
 }
@@ -385,95 +415,145 @@ body {
   gap: 12px;
 }
 
-.decor-line {
+.gold-rule {
   flex: 1;
   height: 1.5px;
-  background: var(--border-color);
-  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
 }
 
-.decor-tag {
-  font-size: 1rem;
-  color: var(--accent);
+.tulip-garland {
+  width: min(100%, 340px);
+  height: auto;
+  display: block;
 }
 
-.decor-crown {
-  display: inline-flex;
-  color: var(--accent);
-}
-
-/* Detalles específicos por tema */
+/* --- Estilos específicos: 0224 Gordita --- */
 body[data-theme="gordita"] .letter-card {
-  background: linear-gradient(180deg, #fffdf2 0%, #fef9c3 100%);
-  border-color: #261e06;
-  box-shadow: 0 7px 0 #eab308;
+  background: linear-gradient(165deg, #fffef5 0%, #fef9c3 55%, #fef08a 100%);
+  border: 2.5px solid #1f1703;
+  border-radius: 28px 12px 28px 12px;
+  box-shadow: 0 9px 0 #1f1703, 0 0 0 6px rgba(250, 204, 21, 0.35);
 }
 
 body[data-theme="gordita"] .letter-badge {
-  background: #fde047;
-  color: #261e06;
-  border-color: #261e06;
+  background: #1f1703;
+  color: #fde047;
+  border-color: #1f1703;
+  transform: rotate(-1.5deg);
+}
+
+body[data-theme="gordita"] .btn-ghost {
+  background: #fef9c3;
+  border-color: #1f1703;
+  color: #1f1703;
+  box-shadow: 0 3px 0 #1f1703;
 }
 
 body[data-theme="gordita"] .letter-emblem {
-  background: #fef08a;
-  border-color: #261e06;
+  background: #fde047;
+  border: 2px solid #1f1703;
 }
 
 body[data-theme="gordita"] .letter-recipient {
-  color: #9a6b00;
+  color: #b45309;
+  letter-spacing: 0.16em;
 }
 
+body[data-theme="gordita"] .letter-divider {
+  width: 96px;
+  height: 4px;
+  background: linear-gradient(90deg, #fb7185, #facc15, #fb923c);
+}
+
+/* --- Estilos específicos: 2402 Mamá Myriam --- */
 body[data-theme="myriam"] .letter-card {
-  border-color: #c5b070;
-  outline: 1px solid rgba(27, 58, 45, 0.16);
-  outline-offset: -8px;
+  background: linear-gradient(180deg, #153b2b 0%, #0f2c20 100%);
+  border: 2px solid #d4af37;
+  border-radius: 18px;
+  outline: 1px solid rgba(212, 175, 55, 0.45);
+  outline-offset: -10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(243, 217, 125, 0.25);
 }
 
 body[data-theme="myriam"] .letter-badge {
-  background: #1b3a2d;
-  color: #e9d79c;
-  border-color: #c5b070;
+  background: #0d261c;
+  color: #f3d97d;
+  border: 1.5px solid #d4af37;
+}
+
+body[data-theme="myriam"] .btn-ghost {
+  background: #123325;
+  color: #f3d97d;
+  border-color: #d4af37;
+  box-shadow: 0 3px 0 #071610;
 }
 
 body[data-theme="myriam"] .letter-emblem {
-  background: #1b3a2d;
-  color: #e9d79c;
-  border-color: #c5b070;
+  background: #0d261c;
+  border: 2px solid #d4af37;
 }
 
-body[data-theme="lumi"] {
-  background-image:
-    radial-gradient(circle at 15% 20%, rgba(253, 224, 71, 0.28) 0%, transparent 28%),
-    radial-gradient(circle at 85% 15%, rgba(244, 114, 182, 0.22) 0%, transparent 30%),
-    radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.18) 0%, transparent 32%);
+body[data-theme="myriam"] .letter-recipient {
+  color: #f3d97d;
+  letter-spacing: 0.18em;
 }
 
+body[data-theme="myriam"] .letter-divider {
+  width: 110px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f3d97d, transparent);
+}
+
+body[data-theme="myriam"] .letter-footer {
+  border-top-color: rgba(212, 175, 55, 0.35);
+}
+
+/* --- Estilos específicos: 2423 Lumi --- */
 body[data-theme="lumi"] .letter-card {
-  background: linear-gradient(180deg, #fcfaff 0%, #f5ecff 60%, #fce7f3 100%);
-  border-color: #a855f7;
-  box-shadow: 0 7px 0 #7e22ce, 0 0 28px rgba(250, 204, 21, 0.22);
+  background: linear-gradient(180deg, #ffffff 0%, #f5e8ff 48%, #fce7f3 100%);
+  border: 2.5px solid #a855f7;
+  border-radius: 30px;
+  box-shadow:
+    0 9px 0 #7e22ce,
+    0 0 36px rgba(253, 224, 71, 0.55);
 }
 
 body[data-theme="lumi"] .letter-badge {
-  background: linear-gradient(135deg, #f3e8ff, #fce7f3);
-  color: #7e22ce;
-  border-color: #d8b4fe;
+  background: linear-gradient(135deg, #9333ea, #ec4899);
+  color: #fffbeb;
+  border-color: #fde047;
+}
+
+body[data-theme="lumi"] .btn-ghost {
+  background: #ffffff;
+  color: #6b21a8;
+  border-color: #a855f7;
+  box-shadow: 0 3px 0 #7e22ce;
 }
 
 body[data-theme="lumi"] .letter-emblem {
-  background: linear-gradient(135deg, #fef08a, #fbcfe8);
-  border-color: #c084fc;
+  background: linear-gradient(135deg, #fef08a, #f9a8d4);
+  border: 2px solid #9333ea;
+}
+
+body[data-theme="lumi"] .letter-recipient {
+  color: #db2777;
+}
+
+body[data-theme="lumi"] .letter-divider {
+  width: 120px;
+  height: 3.5px;
+  background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899, #facc15);
 }
 
 .decor-strip--lumi {
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .golden-hair-wave {
   width: 100%;
-  height: 22px;
+  height: 24px;
   display: block;
 }
 
@@ -481,12 +561,11 @@ body[data-theme="lumi"] .letter-emblem {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  font-size: 1.05rem;
-  padding: 4px 14px;
+  gap: 16px;
+  padding: 6px 18px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid #e9d5ff;
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.9), rgba(243, 232, 255, 0.9));
+  border: 1.5px solid #c084fc;
 }
 
 .letter-header {

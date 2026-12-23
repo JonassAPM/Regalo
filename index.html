@@ -19,7 +19,11 @@
     <!-- VISTA PRINCIPAL: INGRESO DE CÓDIGO -->
     <section id="gate-view" class="view view--active" aria-labelledby="gate-title">
       <div class="gate-card">
-        <div class="gate-seal" aria-hidden="true">✦</div>
+        <div class="gate-seal" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor"/>
+          </svg>
+        </div>
         <p class="gate-eyebrow">Archivo privado</p>
         <h1 id="gate-title" class="gate-title">Ingresa tu código</h1>
         <p class="gate-subtitle">
@@ -65,6 +69,7 @@
       </div>
 
       <article class="letter-card" aria-labelledby="letter-title">
+        <div id="letter-corners" class="letter-corners" aria-hidden="true"></div>
         <div id="letter-decor" class="letter-decor" aria-hidden="true"></div>
         <header class="letter-header">
           <div id="letter-emblem" class="letter-emblem" aria-hidden="true"></div>
