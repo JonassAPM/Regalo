@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartas Secretas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- VISTA PRINCIPAL: INGRESO DE CÓDIGO -->
+    <section id="gate-view" class="view view--active" aria-labelledby="gate-title">
+      <div class="gate-card">
+        <div class="gate-seal" aria-hidden="true">✦</div>
+        <p class="gate-eyebrow">Archivo privado</p>
+        <h1 id="gate-title" class="gate-title">Ingresa tu código</h1>
+        <p class="gate-subtitle">
+          Cada código abre una carta única pensada especialmente para ti.
+        </p>
+
+        <form id="code-form" class="code-form" novalidate>
+          <label for="code-input" class="sr-only">Código de acceso</label>
+          <div class="input-wrapper" id="input-wrapper">
+            <input
+              id="code-input"
+              name="code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="16"
+              placeholder="••••"
+              aria-describedby="code-feedback"
+              required
+            />
+          </div>
+
+          <p id="code-feedback" class="code-feedback" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn-primary">
+            <span>Abrir carta</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VISTA DE LECTURA: CARTA -->
+    <section id="letter-view" class="view" aria-live="polite" hidden>
+      <div class="letter-topbar">
+        <button id="back-btn" type="button" class="btn-ghost">
+          <span aria-hidden="true">←</span>
+          <span>Ingresar otro código</span>
+        </button>
+        <span id="letter-badge" class="letter-badge"></span>
+      </div>
+
+      <article class="letter-card" aria-labelledby="letter-title">
+        <header class="letter-header">
+          <div id="letter-emblem" class="letter-emblem" aria-hidden="true"></div>
+          <p id="letter-recipient" class="letter-recipient"></p>
+          <h2 id="letter-title" class="letter-title"></h2>
+          <p id="letter-subtitle" class="letter-subtitle"></p>
+        </header>
+
+        <div class="letter-divider" aria-hidden="true"></div>
+
+        <div id="letter-body" class="letter-body"></div>
+
+        <footer class="letter-footer">
+          <p id="letter-signature" class="letter-signature"></p>
+          <span id="letter-date" class="letter-date"></span>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <script src="data/letters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
