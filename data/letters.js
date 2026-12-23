@@ -11,9 +11,9 @@
 window.LETTERS = {
   "0224": {
     theme: "gordita",
-    badge: "Edición especial · 0224",
-    emblem: "🌸",
-    recipient: "Para Gordita",
+    badge: "Edición Tulipán · 0224",
+    emblem: "🌷",
+    recipient: "Gordita",
     title: "Un pedacito de cariño guardado aquí",
     subtitle: "Boceto inicial — listo para personalizar cuando quieras.",
     paragraphs: [
@@ -27,14 +27,14 @@ window.LETTERS = {
 
   "2402": {
     theme: "myriam",
-    badge: "Para mamá · 2402",
-    emblem: "🌿",
-    recipient: "Para Mamá Myriam",
+    badge: "Edición Real · 2402",
+    emblem: "👑",
+    recipient: "Mamá Myriam",
     title: "Gracias por estar siempre",
     subtitle: "Boceto inicial — listo para llenar con tus palabras.",
     paragraphs: [
       "Querida mamá Myriam,",
-      "Esta carta guarda un espacio pensado solo para ti, con una estética tranquila y cálida.",
+      "Esta carta guarda un espacio pensado solo para ti, con una estética tranquila, sobria y cálida.",
       "Más adelante editaremos este texto con el mensaje definitivo para que puedas leerlo siempre que quieras."
     ],
     signature: "Con mucho amor,",
@@ -43,9 +43,9 @@ window.LETTERS = {
 
   "2423": {
     theme: "lumi",
-    badge: "Estelar · 2423",
-    emblem: "✨",
-    recipient: "Para Lumi",
+    badge: "Reino de Corona · 2423",
+    emblem: "☀️",
+    recipient: "Lumi",
     title: "Una nota bajo tu propio cielo",
     subtitle: "Boceto inicial — diseño propio para Lumi.",
     paragraphs: [
