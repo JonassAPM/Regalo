@@ -65,10 +65,16 @@
       `,
       corners: `
         <span class="corner-mark corner-mark--tl">
-          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 2L15.6 10.4L24 13L15.6 15.6L13 24L10.4 15.6L2 13L10.4 10.4L13 2Z" fill="#facc15" stroke="#1f1703" stroke-width="1.5"/></svg>
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 2L16.8 11.2L26 14L16.8 16.8L14 26L11.2 16.8L2 14L11.2 11.2L14 2Z" fill="#facc15" stroke="#1f1703" stroke-width="1.6"/></svg>
+        </span>
+        <span class="corner-mark corner-mark--tr">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 24V13" stroke="#15803d" stroke-width="2" stroke-linecap="round"/><path d="M9 10C9 6.5 11.2 4.5 14 3.5C16.8 4.5 19 6.5 19 10C19 13 16.8 15 14 15C11.2 15 9 13 9 10Z" fill="#fb7185" stroke="#1f1703" stroke-width="1.5"/></svg>
+        </span>
+        <span class="corner-mark corner-mark--bl">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 24V13" stroke="#15803d" stroke-width="2" stroke-linecap="round"/><path d="M9 10C9 6.5 11.2 4.5 14 3.5C16.8 4.5 19 6.5 19 10C19 13 16.8 15 14 15C11.2 15 9 13 9 10Z" fill="#fb923c" stroke="#1f1703" stroke-width="1.5"/></svg>
         </span>
         <span class="corner-mark corner-mark--br">
-          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 2L15.6 10.4L24 13L15.6 15.6L13 24L10.4 15.6L2 13L10.4 10.4L13 2Z" fill="#fb7185" stroke="#1f1703" stroke-width="1.5"/></svg>
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 2L16.8 11.2L26 14L16.8 16.8L14 26L11.2 16.8L2 14L11.2 11.2L14 2Z" fill="#fb7185" stroke="#1f1703" stroke-width="1.6"/></svg>
         </span>
       `
     },
@@ -176,15 +182,32 @@
               <circle cx="10" cy="11" r="4.5" fill="#64748b"/>
               <path d="M17 11H26" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
             </svg>
+            <!-- Flor dorada mágica -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" title="Flor dorada">
+              <path d="M12 21V13" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 3C14 5.5 14 8.5 12 10.5C10 8.5 10 5.5 12 3Z" fill="#fde047" stroke="#b45309" stroke-width="1.2"/>
+              <path d="M6.5 6.5C9.5 7 11.5 9 11.5 11.5C9 11.5 7 9.5 6.5 6.5Z" fill="#facc15" stroke="#b45309" stroke-width="1.2"/>
+              <path d="M17.5 6.5C14.5 7 12.5 9 12.5 11.5C15 11.5 17 9.5 17.5 6.5Z" fill="#facc15" stroke="#b45309" stroke-width="1.2"/>
+              <circle cx="12" cy="10.5" r="2" fill="#f59e0b"/>
+            </svg>
           </div>
+          <svg class="golden-hair-wave" viewBox="0 0 340 20" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0 10C42 18 84 2 126 10C168 18 210 2 252 10C294 18 318 6 340 10" stroke="url(#goldHairMain)" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
         </div>
       `,
       corners: `
         <span class="corner-mark corner-mark--tl">
-          <svg width="28" height="32" viewBox="0 0 24 28" fill="none"><rect x="5" y="4" width="14" height="19" rx="3" fill="#fde047" stroke="#d97706" stroke-width="1.5"/><circle cx="12" cy="13.5" r="2.8" fill="#fffbeb"/></svg>
+          <svg width="28" height="32" viewBox="0 0 24 28" fill="none"><rect x="5" y="4" width="14" height="19" rx="3" fill="#fde047" stroke="#b45309" stroke-width="1.5"/><circle cx="12" cy="13.5" r="2.8" fill="#fffbeb"/></svg>
         </span>
         <span class="corner-mark corner-mark--tr">
-          <svg width="28" height="32" viewBox="0 0 24 28" fill="none"><rect x="5" y="4" width="14" height="19" rx="3" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/><circle cx="12" cy="13.5" r="2.8" fill="#fef08a"/></svg>
+          <svg width="28" height="32" viewBox="0 0 24 28" fill="none"><rect x="5" y="4" width="14" height="19" rx="3" fill="#f472b6" stroke="#9d174d" stroke-width="1.5"/><circle cx="12" cy="13.5" r="2.8" fill="#fef08a"/></svg>
+        </span>
+        <span class="corner-mark corner-mark--bl">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="#fde047" stroke="#7e22ce" stroke-width="1.4"/><path d="M12 2L13.3 6.5H10.7L12 2ZM12 22L13.3 17.5H10.7L12 22ZM2 12L6.5 10.7V13.3L2 12ZM22 12L17.5 10.7V13.3L22 12Z" fill="#f59e0b"/></svg>
+        </span>
+        <span class="corner-mark corner-mark--br">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="#f9a8d4" stroke="#7e22ce" stroke-width="1.4"/><path d="M12 2L13.3 6.5H10.7L12 2ZM12 22L13.3 17.5H10.7L12 22ZM2 12L6.5 10.7V13.3L2 12ZM22 12L17.5 10.7V13.3L22 12Z" fill="#fde047"/></svg>
         </span>
       `
     }

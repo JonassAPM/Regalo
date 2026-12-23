@@ -37,10 +37,10 @@
    TEMAS POR PERSONA (Cada carta tiene su propia personalidad dominante)
    ========================================================================== */
 
-/* 0224 · Gordita: Explosión amarilla (pastel + vibrante), Pinterest cool, tulipanes multicolor */
+/* 0224 · Gordita: Explosión amarilla con textura editorial, Pinterest cool, tulipanes multicolor */
 body[data-theme="gordita"] {
-  --bg-page: #fde047;
-  --bg-pattern-color: rgba(161, 98, 7, 0.16);
+  --bg-page: #facc15;
+  --bg-pattern-color: rgba(161, 98, 7, 0.2);
   --surface-card: #fffdf2;
   --surface-soft: #fef08a;
   --text-primary: #1f1703;
@@ -49,15 +49,22 @@ body[data-theme="gordita"] {
   --border-strong: #1f1703;
   --accent: #f59e0b;
   --accent-contrast: #1f1703;
-  --accent-soft: rgba(250, 204, 21, 0.3);
+  --accent-soft: rgba(250, 204, 21, 0.35);
   --shadow-elevation: 0 8px 0 #1f1703;
   --shadow-hover: 0 10px 0 #1f1703;
   --shadow-active: 0 2px 0 #1f1703;
   background-image:
-    radial-gradient(circle at 12% 14%, #fef9c3 0%, transparent 32%),
-    radial-gradient(circle at 88% 18%, #fbbf24 0%, transparent 30%),
-    radial-gradient(circle at 84% 86%, #fef08a 0%, transparent 34%),
-    radial-gradient(circle at 15% 84%, #facc15 0%, transparent 28%);
+    radial-gradient(circle at 12% 14%, rgba(254, 249, 195, 0.9) 0%, transparent 32%),
+    radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.55) 0%, transparent 30%),
+    radial-gradient(circle at 84% 86%, rgba(254, 240, 138, 0.85) 0%, transparent 34%),
+    radial-gradient(circle at 15% 84%, rgba(251, 146, 60, 0.28) 0%, transparent 28%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 12px,
+      transparent 12px,
+      transparent 24px
+    );
 }
 
 /* 2402 · Mamá Myriam: Full verde profundo + detalles dorados por todos lados */
@@ -81,27 +88,34 @@ body[data-theme="myriam"] {
     radial-gradient(circle at 50% 100%, rgba(26, 77, 56, 0.65) 0%, transparent 55%);
 }
 
-/* 2423 · Lumi: Cielo celeste pastel + Rapunzel (morado, rosado, oro brillante) */
+/* 2423 · Lumi: Morado Rapunzel predominante + texturas, celeste pastel, rosado y oro */
 body[data-theme="lumi"] {
-  --bg-page: #bfe7fb;
-  --bg-pattern-color: rgba(147, 51, 234, 0.11);
-  --surface-card: #fdfaff;
+  --bg-page: #4c1d95;
+  --bg-pattern-color: rgba(253, 224, 71, 0.15);
+  --surface-card: #faf5ff;
   --surface-soft: #f3e8ff;
-  --text-primary: #3b1764;
-  --text-secondary: #7e4ca8;
-  --border-color: #c084fc;
-  --border-strong: #7e22ce;
-  --accent: #a855f7;
+  --text-primary: #3b0764;
+  --text-secondary: #7e22ce;
+  --border-color: #a855f7;
+  --border-strong: #fde047;
+  --accent: #9333ea;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(236, 72, 153, 0.18);
-  --shadow-elevation: 0 8px 0 #7e22ce;
-  --shadow-hover: 0 10px 0 #7e22ce;
-  --shadow-active: 0 2px 0 #7e22ce;
+  --accent-soft: rgba(236, 72, 153, 0.22);
+  --shadow-elevation: 0 8px 0 #2e1065;
+  --shadow-hover: 0 10px 0 #2e1065;
+  --shadow-active: 0 2px 0 #2e1065;
   background-image:
-    radial-gradient(circle at 14% 18%, rgba(253, 224, 71, 0.55) 0%, transparent 24%),
-    radial-gradient(circle at 86% 16%, rgba(244, 114, 182, 0.36) 0%, transparent 28%),
-    radial-gradient(circle at 82% 82%, rgba(168, 85, 247, 0.3) 0%, transparent 32%),
-    radial-gradient(circle at 18% 82%, rgba(251, 191, 36, 0.38) 0%, transparent 26%);
+    radial-gradient(circle at 15% 18%, rgba(253, 224, 71, 0.35) 0%, transparent 22%),
+    radial-gradient(circle at 85% 20%, rgba(125, 211, 252, 0.36) 0%, transparent 26%),
+    radial-gradient(circle at 20% 82%, rgba(244, 114, 182, 0.34) 0%, transparent 28%),
+    radial-gradient(circle at 82% 80%, rgba(250, 204, 21, 0.28) 0%, transparent 24%),
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(168, 85, 247, 0.14) 0px,
+      rgba(168, 85, 247, 0.14) 2px,
+      transparent 2px,
+      transparent 28px
+    );
 }
 
 /* ==========================================================================
@@ -429,10 +443,17 @@ body {
 
 /* --- Estilos específicos: 0224 Gordita --- */
 body[data-theme="gordita"] .letter-card {
-  background: linear-gradient(165deg, #fffef5 0%, #fef9c3 55%, #fef08a 100%);
+  background-color: #fffdf0;
+  background-image:
+    linear-gradient(rgba(234, 179, 8, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234, 179, 8, 0.11) 1px, transparent 1px),
+    linear-gradient(165deg, #fffef5 0%, #fef9c3 55%, #fef08a 100%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
   border: 2.5px solid #1f1703;
+  outline: 2px dashed #eab308;
+  outline-offset: -10px;
   border-radius: 28px 12px 28px 12px;
-  box-shadow: 0 9px 0 #1f1703, 0 0 0 6px rgba(250, 204, 21, 0.35);
+  box-shadow: 0 9px 0 #1f1703, 0 0 0 6px rgba(254, 240, 138, 0.75);
 }
 
 body[data-theme="gordita"] .letter-badge {
@@ -510,25 +531,31 @@ body[data-theme="myriam"] .letter-footer {
 
 /* --- Estilos específicos: 2423 Lumi --- */
 body[data-theme="lumi"] .letter-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f5e8ff 48%, #fce7f3 100%);
-  border: 2.5px solid #a855f7;
+  background-color: #faf5ff;
+  background-image:
+    radial-gradient(rgba(168, 85, 247, 0.08) 1.5px, transparent 1.5px),
+    linear-gradient(180deg, #ffffff 0%, #f3e8ff 46%, #fce7f3 78%, #e0f2fe 100%);
+  background-size: 20px 20px, 100% 100%;
+  border: 2.5px solid #fde047;
+  outline: 2px solid #9333ea;
+  outline-offset: -9px;
   border-radius: 30px;
   box-shadow:
-    0 9px 0 #7e22ce,
-    0 0 36px rgba(253, 224, 71, 0.55);
+    0 10px 0 #2e1065,
+    0 0 40px rgba(253, 224, 71, 0.45);
 }
 
 body[data-theme="lumi"] .letter-badge {
-  background: linear-gradient(135deg, #9333ea, #ec4899);
-  color: #fffbeb;
-  border-color: #fde047;
+  background: linear-gradient(135deg, #6d28d9, #db2777);
+  color: #fef08a;
+  border: 1.5px solid #fde047;
 }
 
 body[data-theme="lumi"] .btn-ghost {
-  background: #ffffff;
-  color: #6b21a8;
-  border-color: #a855f7;
-  box-shadow: 0 3px 0 #7e22ce;
+  background: #5b21b6;
+  color: #fef08a;
+  border-color: #fde047;
+  box-shadow: 0 3px 0 #2e1065;
 }
 
 body[data-theme="lumi"] .letter-emblem {
