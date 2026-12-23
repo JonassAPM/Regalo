@@ -53,7 +53,7 @@ body[data-theme="gordita"] {
   --shadow-active: 0 2px 0 #f0bfc9;
 }
 
-body[data-theme="miriam"] {
+body[data-theme="myriam"] {
   --bg-page: #f4f6f1;
   --bg-pattern-color: rgba(74, 107, 83, 0.06);
   --surface-card: #fcfdf9;

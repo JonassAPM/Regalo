@@ -26,14 +26,14 @@ window.LETTERS = {
   },
 
   "2402": {
-    theme: "miriam",
+    theme: "myriam",
     badge: "Para mamá · 2402",
     emblem: "🌿",
-    recipient: "Para Mamá Miriam",
+    recipient: "Para Mamá Myriam",
     title: "Gracias por estar siempre",
     subtitle: "Boceto inicial — listo para llenar con tus palabras.",
     paragraphs: [
-      "Querida mamá Miriam,",
+      "Querida mamá Myriam,",
       "Esta carta guarda un espacio pensado solo para ti, con una estética tranquila y cálida.",
       "Más adelante editaremos este texto con el mensaje definitivo para que puedas leerlo siempre que quieras."
     ],
