@@ -13,13 +13,19 @@
   const cdMinutes = document.getElementById("cd-minutes");
   const cdSeconds = document.getElementById("cd-seconds");
 
+  // Desbloqueo programado: cambiar ENABLE_UNLOCK_LOCK a true para activarlo
+  const ENABLE_UNLOCK_LOCK = true;
   // 25 de diciembre de 2026 a las 00:00:00 hora Colombia (UTC-5)
   const UNLOCK_TIMESTAMP = Date.parse("2026-12-25T00:00:00-05:00");
+  const FADE_DURATION_MS = 2800;
   let countdownTimerId = null;
   let pendingLockedCode = null;
+  let activeAudio = null;
+  let audioFadeRafId = null;
 
   const themeBackdrop = document.getElementById("theme-backdrop");
   const letterCard = document.querySelector(".letter-card");
+  const letterInner = document.getElementById("letter-inner");
   const letterCorners = document.getElementById("letter-corners");
   const letterDecor = document.getElementById("letter-decor");
   const letterEmblem = document.getElementById("letter-emblem");
@@ -27,9 +33,16 @@
   const letterTitle = document.getElementById("letter-title");
   const letterSubtitle = document.getElementById("letter-subtitle");
   const letterBody = document.getElementById("letter-body");
+  const riddleOverlay = document.getElementById("riddle-overlay");
+  const riddlePrompt = document.getElementById("riddle-prompt");
+  const riddleForm = document.getElementById("riddle-form");
+  const riddleInput = document.getElementById("riddle-input");
+  const riddleFeedback = document.getElementById("riddle-feedback");
   const letterSignature = document.getElementById("letter-signature");
   const letterDate = document.getElementById("letter-date");
   const letterFooterOrnament = document.getElementById("letter-footer-ornament");
+
+  let activeRiddle = null;
 
   const THEME_ASSETS = {
     gordita: {
@@ -278,22 +291,126 @@
             <path d="M9 34H23" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
           </svg>
 
-          <!-- Muchas flores doradas y de Corona flotando en el fondo -->
-          <svg class="lumi-flower lumi-flower--1" viewBox="0 0 32 32" fill="none"><path d="M16 28V16" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/><path d="M16 4C18.5 7 18.5 10.5 16 13C13.5 10.5 13.5 7 16 4Z" fill="#fde047" stroke="#b45309" stroke-width="1.3"/><path d="M8.5 8.5C12 9 14.5 11.5 14.5 14.5C11.5 14.5 9 12 8.5 8.5Z" fill="#facc15" stroke="#b45309" stroke-width="1.3"/><path d="M23.5 8.5C20 9 17.5 11.5 17.5 14.5C20.5 14.5 23 12 23.5 8.5Z" fill="#facc15" stroke="#b45309" stroke-width="1.3"/><circle cx="16" cy="13" r="2.5" fill="#f59e0b"/></svg>
-          <svg class="lumi-flower lumi-flower--2" viewBox="0 0 32 32" fill="none"><path d="M16 28V16" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/><path d="M16 4C18.5 7 18.5 10.5 16 13C13.5 10.5 13.5 7 16 4Z" fill="#f472b6" stroke="#9d174d" stroke-width="1.3"/><path d="M8.5 8.5C12 9 14.5 11.5 14.5 14.5C11.5 14.5 9 12 8.5 8.5Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.3"/><path d="M23.5 8.5C20 9 17.5 11.5 17.5 14.5C20.5 14.5 23 12 23.5 8.5Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.3"/><circle cx="16" cy="13" r="2.5" fill="#fde047"/></svg>
-          <svg class="lumi-flower lumi-flower--3" viewBox="0 0 32 32" fill="none"><path d="M16 28V16" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/><path d="M16 4C18.5 7 18.5 10.5 16 13C13.5 10.5 13.5 7 16 4Z" fill="#bae6fd" stroke="#0369a1" stroke-width="1.3"/><path d="M8.5 8.5C12 9 14.5 11.5 14.5 14.5C11.5 14.5 9 12 8.5 8.5Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.3"/><path d="M23.5 8.5C20 9 17.5 11.5 17.5 14.5C20.5 14.5 23 12 23.5 8.5Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.3"/><circle cx="16" cy="13" r="2.5" fill="#fde047"/></svg>
-          <svg class="lumi-flower lumi-flower--4" viewBox="0 0 32 32" fill="none"><path d="M16 28V16" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/><path d="M16 4C18.5 7 18.5 10.5 16 13C13.5 10.5 13.5 7 16 4Z" fill="#fde047" stroke="#b45309" stroke-width="1.3"/><path d="M8.5 8.5C12 9 14.5 11.5 14.5 14.5C11.5 14.5 9 12 8.5 8.5Z" fill="#facc15" stroke="#b45309" stroke-width="1.3"/><path d="M23.5 8.5C20 9 17.5 11.5 17.5 14.5C20.5 14.5 23 12 23.5 8.5Z" fill="#facc15" stroke="#b45309" stroke-width="1.3"/><circle cx="16" cy="13" r="2.5" fill="#f59e0b"/></svg>
-          <svg class="lumi-flower lumi-flower--5" viewBox="0 0 32 32" fill="none"><path d="M16 28V16" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/><path d="M16 4C18.5 7 18.5 10.5 16 13C13.5 10.5 13.5 7 16 4Z" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.3"/><path d="M8.5 8.5C12 9 14.5 11.5 14.5 14.5C11.5 14.5 9 12 8.5 8.5Z" fill="#d8b4fe" stroke="#7e22ce" stroke-width="1.3"/><path d="M23.5 8.5C20 9 17.5 11.5 17.5 14.5C20.5 14.5 23 12 23.5 8.5Z" fill="#d8b4fe" stroke="#7e22ce" stroke-width="1.3"/><circle cx="16" cy="13" r="2.5" fill="#fde047"/></svg>
-          <svg class="lumi-flower lumi-flower--6" viewBox="0 0 32 32" fill="none"><path d="M16 28V16" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/><path d="M16 4C18.5 7 18.5 10.5 16 13C13.5 10.5 13.5 7 16 4Z" fill="#f472b6" stroke="#9d174d" stroke-width="1.3"/><path d="M8.5 8.5C12 9 14.5 11.5 14.5 14.5C11.5 14.5 9 12 8.5 8.5Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.3"/><path d="M23.5 8.5C20 9 17.5 11.5 17.5 14.5C20.5 14.5 23 12 23.5 8.5Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.3"/><circle cx="16" cy="13" r="2.5" fill="#fde047"/></svg>
+          <!-- Muchas flores doradas y de Corona con pétalos intercalados -->
+          <svg class="lumi-flower lumi-flower--1" viewBox="0 0 36 36" fill="none">
+            <path d="M18 33V19" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/>
+            <g transform="translate(18,14)">
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(30)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(90)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(150)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(210)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(270)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(330)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(0)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(60)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(120)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(180)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(240)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(300)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <circle cx="0" cy="0" r="3" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+            </g>
+          </svg>
+          <svg class="lumi-flower lumi-flower--2" viewBox="0 0 36 36" fill="none">
+            <path d="M18 33V19" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/>
+            <g transform="translate(18,14)">
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(30)" fill="#eab308" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(90)" fill="#eab308" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(150)" fill="#eab308" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(210)" fill="#eab308" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(270)" fill="#eab308" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(330)" fill="#eab308" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(0)" fill="#fef08a" stroke="#a16207" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(60)" fill="#fef08a" stroke="#a16207" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(120)" fill="#fef08a" stroke="#a16207" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(180)" fill="#fef08a" stroke="#a16207" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(240)" fill="#fef08a" stroke="#a16207" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(300)" fill="#fef08a" stroke="#a16207" stroke-width="1.1"/>
+              <circle cx="0" cy="0" r="3" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+            </g>
+          </svg>
+          <svg class="lumi-flower lumi-flower--3" viewBox="0 0 36 36" fill="none">
+            <path d="M18 33V19" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/>
+            <g transform="translate(18,14)">
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(30)" fill="#d97706" stroke="#92400e" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(90)" fill="#d97706" stroke="#92400e" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(150)" fill="#d97706" stroke="#92400e" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(210)" fill="#d97706" stroke="#92400e" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(270)" fill="#d97706" stroke="#92400e" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(330)" fill="#d97706" stroke="#92400e" stroke-width="1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(0)" fill="#fbbf24" stroke="#92400e" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(60)" fill="#fbbf24" stroke="#92400e" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(120)" fill="#fbbf24" stroke="#92400e" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(180)" fill="#fbbf24" stroke="#92400e" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(240)" fill="#fbbf24" stroke="#92400e" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(300)" fill="#fbbf24" stroke="#92400e" stroke-width="1.1"/>
+              <circle cx="0" cy="0" r="3" fill="#fef08a" stroke="#b45309" stroke-width="1"/>
+            </g>
+          </svg>
+          <svg class="lumi-flower lumi-flower--4" viewBox="0 0 36 36" fill="none">
+            <path d="M18 33V19" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/>
+            <g transform="translate(18,14)">
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(30)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(90)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(150)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(210)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(270)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(330)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(0)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(60)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(120)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(180)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(240)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(300)" fill="#fde047" stroke="#b45309" stroke-width="1.1"/>
+              <circle cx="0" cy="0" r="3" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+            </g>
+          </svg>
+          <svg class="lumi-flower lumi-flower--5" viewBox="0 0 36 36" fill="none">
+            <path d="M18 33V19" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/>
+            <g transform="translate(18,14)">
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(30)" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(90)" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(150)" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(210)" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(270)" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(330)" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(0)" fill="#fffbeb" stroke="#a16207" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(60)" fill="#fffbeb" stroke="#a16207" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(120)" fill="#fffbeb" stroke="#a16207" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(180)" fill="#fffbeb" stroke="#a16207" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(240)" fill="#fffbeb" stroke="#a16207" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(300)" fill="#fffbeb" stroke="#a16207" stroke-width="1.1"/>
+              <circle cx="0" cy="0" r="3" fill="#eab308" stroke="#92400e" stroke-width="1"/>
+            </g>
+          </svg>
+          <svg class="lumi-flower lumi-flower--6" viewBox="0 0 36 36" fill="none">
+            <path d="M18 33V19" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/>
+            <g transform="translate(18,14)">
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(30)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(90)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(150)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(210)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(270)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-7" rx="2.6" ry="5.5" transform="rotate(330)" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(0)" fill="#facc15" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(60)" fill="#facc15" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(120)" fill="#facc15" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(180)" fill="#facc15" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(240)" fill="#facc15" stroke="#b45309" stroke-width="1.1"/>
+              <ellipse cx="0" cy="-6.5" rx="2.8" ry="5.5" transform="rotate(300)" fill="#facc15" stroke="#b45309" stroke-width="1.1"/>
+              <circle cx="0" cy="0" r="3" fill="#fde047" stroke="#b45309" stroke-width="1"/>
+            </g>
+          </svg>
 
-          <!-- Soles de Corona girando -->
+          <!-- Soles de Corona de 8 puntas girando -->
           <svg class="corona-sun-bg corona-sun-bg--1" viewBox="0 0 40 40" fill="none">
-            <circle cx="20" cy="20" r="7" fill="#fde047" fill-opacity="0.35" stroke="#fde047" stroke-width="1.5"/>
-            <path d="M20 3L22 10H18L20 3ZM20 37L22 30H18L20 37ZM3 20L10 18V22L3 20ZM37 20L30 18V22L37 20Z" fill="#fde047" fill-opacity="0.5"/>
+            <circle cx="20" cy="20" r="6.5" fill="#fde047" fill-opacity="0.38" stroke="#fde047" stroke-width="1.5"/>
+            <path d="M20 2L22 10H18L20 2ZM20 38L22 30H18L20 38ZM2 20L10 18V22L2 20ZM38 20L30 18V22L38 20Z" fill="#fde047" fill-opacity="0.65"/>
+            <path d="M7.3 7.3L14.2 11.4L11.4 14.2L7.3 7.3ZM32.7 32.7L25.8 28.6L28.6 25.8L32.7 32.7ZM32.7 7.3L28.6 14.2L25.8 11.4L32.7 7.3ZM7.3 32.7L11.4 25.8L14.2 28.6L7.3 32.7Z" fill="#f59e0b" fill-opacity="0.7"/>
           </svg>
           <svg class="corona-sun-bg corona-sun-bg--2" viewBox="0 0 40 40" fill="none">
-            <circle cx="20" cy="20" r="7" fill="#f9a8d4" fill-opacity="0.35" stroke="#f9a8d4" stroke-width="1.5"/>
-            <path d="M20 3L22 10H18L20 3ZM20 37L22 30H18L20 37ZM3 20L10 18V22L3 20ZM37 20L30 18V22L37 20Z" fill="#f9a8d4" fill-opacity="0.5"/>
+            <circle cx="20" cy="20" r="6.5" fill="#f9a8d4" fill-opacity="0.38" stroke="#f9a8d4" stroke-width="1.5"/>
+            <path d="M20 2L22 10H18L20 2ZM20 38L22 30H18L20 38ZM2 20L10 18V22L2 20ZM38 20L30 18V22L38 20Z" fill="#f9a8d4" fill-opacity="0.65"/>
+            <path d="M7.3 7.3L14.2 11.4L11.4 14.2L7.3 7.3ZM32.7 32.7L25.8 28.6L28.6 25.8L32.7 32.7ZM32.7 7.3L28.6 14.2L25.8 11.4L32.7 7.3ZM7.3 32.7L11.4 25.8L14.2 28.6L7.3 32.7Z" fill="#fde047" fill-opacity="0.7"/>
           </svg>
         </div>
       `,
@@ -338,20 +455,32 @@
               <defs><linearGradient id="lanternFill" x1="11" y1="3" x2="11" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#fde047"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs>
             </svg>
             <svg class="tangled-icon tangled-icon--sun" width="24" height="24" viewBox="0 0 24 24" fill="none" title="Sol de Corona">
-              <circle cx="12" cy="12" r="4.5" fill="#fde047" stroke="#a855f7" stroke-width="1.4"/>
-              <path d="M12 2L13.3 6.5H10.7L12 2ZM12 22L13.3 17.5H10.7L12 22ZM2 12L6.5 10.7V13.3L2 12ZM22 12L17.5 10.7V13.3L22 12Z" fill="#f59e0b"/>
+              <circle cx="12" cy="12" r="4" fill="#fde047" stroke="#a855f7" stroke-width="1.4"/>
+              <path d="M12 1.5L13.3 6H10.7L12 1.5ZM12 22.5L13.3 18H10.7L12 22.5ZM1.5 12L6 10.7V13.3L1.5 12ZM22.5 12L18 10.7V13.3L22.5 12Z" fill="#f59e0b"/>
+              <path d="M4.6 4.6L8.4 6.9L6.9 8.4L4.6 4.6ZM19.4 19.4L15.6 17.1L17.1 15.6L19.4 19.4ZM19.4 4.6L17.1 8.4L15.6 6.9L19.4 4.6ZM4.6 19.4L6.9 15.6L8.4 17.1L4.6 19.4Z" fill="#ec4899"/>
             </svg>
             <svg class="tangled-icon tangled-icon--pan" width="26" height="22" viewBox="0 0 28 22" fill="none" title="Sartén">
               <circle cx="10" cy="11" r="7" fill="#475569" stroke="#1e293b" stroke-width="1.6"/>
               <circle cx="10" cy="11" r="4.5" fill="#64748b"/>
               <path d="M17 11H26" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
             </svg>
-            <svg class="tangled-icon tangled-icon--flower" width="24" height="24" viewBox="0 0 24 24" fill="none" title="Flor dorada">
-              <path d="M12 21V13" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
-              <path d="M12 3C14 5.5 14 8.5 12 10.5C10 8.5 10 5.5 12 3Z" fill="#fde047" stroke="#b45309" stroke-width="1.2"/>
-              <path d="M6.5 6.5C9.5 7 11.5 9 11.5 11.5C9 11.5 7 9.5 6.5 6.5Z" fill="#facc15" stroke="#b45309" stroke-width="1.2"/>
-              <path d="M17.5 6.5C14.5 7 12.5 9 12.5 11.5C15 11.5 17 9.5 17.5 6.5Z" fill="#facc15" stroke="#b45309" stroke-width="1.2"/>
-              <circle cx="12" cy="10.5" r="2" fill="#f59e0b"/>
+            <svg class="tangled-icon tangled-icon--flower" width="24" height="24" viewBox="0 0 26 26" fill="none" title="Flor dorada">
+              <path d="M13 24V14" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+              <g transform="translate(13,10)">
+                <ellipse cx="0" cy="-5" rx="1.9" ry="4" transform="rotate(30)" fill="#f59e0b" stroke="#b45309" stroke-width="0.9"/>
+                <ellipse cx="0" cy="-5" rx="1.9" ry="4" transform="rotate(90)" fill="#f59e0b" stroke="#b45309" stroke-width="0.9"/>
+                <ellipse cx="0" cy="-5" rx="1.9" ry="4" transform="rotate(150)" fill="#f59e0b" stroke="#b45309" stroke-width="0.9"/>
+                <ellipse cx="0" cy="-5" rx="1.9" ry="4" transform="rotate(210)" fill="#f59e0b" stroke="#b45309" stroke-width="0.9"/>
+                <ellipse cx="0" cy="-5" rx="1.9" ry="4" transform="rotate(270)" fill="#f59e0b" stroke="#b45309" stroke-width="0.9"/>
+                <ellipse cx="0" cy="-5" rx="1.9" ry="4" transform="rotate(330)" fill="#f59e0b" stroke="#b45309" stroke-width="0.9"/>
+                <ellipse cx="0" cy="-4.7" rx="2" ry="4" transform="rotate(0)" fill="#fde047" stroke="#b45309" stroke-width="0.9"/>
+                <ellipse cx="0" cy="-4.7" rx="2" ry="4" transform="rotate(60)" fill="#fde047" stroke="#b45309" stroke-width="0.9"/>
+                <ellipse cx="0" cy="-4.7" rx="2" ry="4" transform="rotate(120)" fill="#fde047" stroke="#b45309" stroke-width="0.9"/>
+                <ellipse cx="0" cy="-4.7" rx="2" ry="4" transform="rotate(180)" fill="#fde047" stroke="#b45309" stroke-width="0.9"/>
+                <ellipse cx="0" cy="-4.7" rx="2" ry="4" transform="rotate(240)" fill="#fde047" stroke="#b45309" stroke-width="0.9"/>
+                <ellipse cx="0" cy="-4.7" rx="2" ry="4" transform="rotate(300)" fill="#fde047" stroke="#b45309" stroke-width="0.9"/>
+                <circle cx="0" cy="0" r="2.2" fill="#f59e0b"/>
+              </g>
             </svg>
           </div>
           <svg class="golden-hair-wave golden-hair-wave--reverse" viewBox="0 0 340 20" fill="none" preserveAspectRatio="none">
@@ -367,22 +496,63 @@
           <svg width="28" height="32" viewBox="0 0 24 28" fill="none"><rect x="5" y="4" width="14" height="19" rx="3" fill="#f472b6" stroke="#9d174d" stroke-width="1.5"/><circle cx="12" cy="13.5" r="2.8" fill="#fef08a"/></svg>
         </span>
         <span class="corner-mark corner-mark--bl">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="#fde047" stroke="#7e22ce" stroke-width="1.4"/><path d="M12 2L13.3 6.5H10.7L12 2ZM12 22L13.3 17.5H10.7L12 22ZM2 12L6.5 10.7V13.3L2 12ZM22 12L17.5 10.7V13.3L22 12Z" fill="#f59e0b"/></svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" fill="#fde047" stroke="#7e22ce" stroke-width="1.4"/>
+            <path d="M12 1.5L13.3 6H10.7L12 1.5ZM12 22.5L13.3 18H10.7L12 22.5ZM1.5 12L6 10.7V13.3L1.5 12ZM22.5 12L18 10.7V13.3L22.5 12Z" fill="#f59e0b"/>
+            <path d="M4.6 4.6L8.4 6.9L6.9 8.4L4.6 4.6ZM19.4 19.4L15.6 17.1L17.1 15.6L19.4 19.4ZM19.4 4.6L17.1 8.4L15.6 6.9L19.4 4.6ZM4.6 19.4L6.9 15.6L8.4 17.1L4.6 19.4Z" fill="#ec4899"/>
+          </svg>
         </span>
         <span class="corner-mark corner-mark--br">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="#f9a8d4" stroke="#7e22ce" stroke-width="1.4"/><path d="M12 2L13.3 6.5H10.7L12 2ZM12 22L13.3 17.5H10.7L12 22ZM2 12L6.5 10.7V13.3L2 12ZM22 12L17.5 10.7V13.3L22 12Z" fill="#fde047"/></svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" fill="#f9a8d4" stroke="#7e22ce" stroke-width="1.4"/>
+            <path d="M12 1.5L13.3 6H10.7L12 1.5ZM12 22.5L13.3 18H10.7L12 22.5ZM1.5 12L6 10.7V13.3L1.5 12ZM22.5 12L18 10.7V13.3L22.5 12Z" fill="#fde047"/>
+            <path d="M4.6 4.6L8.4 6.9L6.9 8.4L4.6 4.6ZM19.4 19.4L15.6 17.1L17.1 15.6L19.4 19.4ZM19.4 4.6L17.1 8.4L15.6 6.9L19.4 4.6ZM4.6 19.4L6.9 15.6L8.4 17.1L4.6 19.4Z" fill="#a855f7"/>
+          </svg>
         </span>
       `,
       footerOrnament: `
         <svg width="190" height="30" viewBox="0 0 190 30" fill="none">
           <path d="M6 15C30 7 50 23 74 15" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
           <path d="M116 15C140 7 160 23 184 15" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="95" cy="15" r="5" fill="#fde047" stroke="#7e22ce" stroke-width="1.5"/>
-          <path d="M95 3L96.5 8H93.5L95 3ZM95 27L96.5 22H93.5L95 27ZM83 15L88 13.5V16.5L83 15ZM107 15L102 13.5V16.5L107 15Z" fill="#ec4899"/>
+          <circle cx="95" cy="15" r="4.5" fill="#fde047" stroke="#7e22ce" stroke-width="1.5"/>
+          <path d="M95 2L96.4 7.5H93.6L95 2ZM95 28L96.4 22.5H93.6L95 28ZM82 15L87.5 13.6V16.4L82 15ZM108 15L102.5 13.6V16.4L108 15Z" fill="#ec4899"/>
+          <path d="M85.8 5.8L90.2 8.6L88.6 10.2L85.8 5.8ZM104.2 24.2L99.8 21.4L101.4 19.8L104.2 24.2ZM104.2 5.8L101.4 10.2L99.8 8.6L104.2 5.8ZM85.8 24.2L88.6 19.8L90.2 21.4L85.8 24.2Z" fill="#f59e0b"/>
         </svg>
       `
     }
   };
+
+  function normalizeText(value) {
+    return value
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function setupRiddle(riddle) {
+    activeRiddle = riddle || null;
+    riddleInput.value = "";
+    riddleFeedback.textContent = "";
+    riddleOverlay.classList.remove("is-error");
+
+    if (!activeRiddle) {
+      letterInner.classList.remove("letter-inner--locked");
+      riddleOverlay.hidden = true;
+      return;
+    }
+
+    riddlePrompt.textContent = activeRiddle.prompt || "";
+    letterInner.classList.add("letter-inner--locked");
+    riddleOverlay.hidden = false;
+  }
+
+  function unlockRiddle() {
+    activeRiddle = null;
+    letterInner.classList.remove("letter-inner--locked");
+    riddleOverlay.hidden = true;
+    requestAnimationFrame(() => fitLetterTypography(false));
+  }
 
   function normalizeCode(rawValue) {
     return rawValue.trim().toLowerCase();
@@ -399,6 +569,91 @@
   function clearError() {
     codeFeedback.textContent = "";
     inputWrapper.classList.remove("is-error");
+  }
+
+  function cancelAudioFade() {
+    if (audioFadeRafId !== null) {
+      cancelAnimationFrame(audioFadeRafId);
+      audioFadeRafId = null;
+    }
+  }
+
+  function animateAudioVolume(audio, fromVolume, toVolume, durationMs, onComplete) {
+    cancelAudioFade();
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / durationMs);
+      // Curva suave (easeInOutSine) para transición natural
+      const eased = 0.5 - 0.5 * Math.cos(Math.PI * progress);
+      audio.volume = Math.max(0, Math.min(1, fromVolume + (toVolume - fromVolume) * eased));
+
+      if (progress < 1) {
+        audioFadeRafId = requestAnimationFrame(step);
+      } else {
+        audioFadeRafId = null;
+        if (onComplete) onComplete();
+      }
+    }
+
+    audioFadeRafId = requestAnimationFrame(step);
+  }
+
+  function stopAudioImmediate() {
+    cancelAudioFade();
+    if (activeAudio) {
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+      activeAudio = null;
+    }
+  }
+
+  function startLetterAudio(audioConfig) {
+    stopAudioImmediate();
+    if (!audioConfig || !audioConfig.src) return;
+
+    const targetVolume = typeof audioConfig.volume === "number" ? audioConfig.volume : 0.7;
+    const audio = new Audio(audioConfig.src);
+    audio.loop = true;
+    audio.volume = 0;
+    activeAudio = audio;
+
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          if (activeAudio === audio) {
+            animateAudioVolume(audio, 0, targetVolume, FADE_DURATION_MS);
+          }
+        })
+        .catch(() => {
+          // Si el navegador bloqueó el autoplay (ej. desbloqueo automático sin clic),
+          // reintenta en la primera interacción del usuario dentro de la carta.
+          const resumeOnInteract = () => {
+            if (activeAudio !== audio) return;
+            audio.play().then(() => {
+              animateAudioVolume(audio, 0, targetVolume, FADE_DURATION_MS);
+            }).catch(() => {});
+          };
+          document.addEventListener("pointerdown", resumeOnInteract, { once: true });
+        });
+    } else {
+      animateAudioVolume(audio, 0, targetVolume, FADE_DURATION_MS);
+    }
+  }
+
+  function fadeOutLetterAudio() {
+    if (!activeAudio) return;
+    const audioToStop = activeAudio;
+    const startVol = audioToStop.volume;
+
+    animateAudioVolume(audioToStop, startVol, 0, FADE_DURATION_MS, () => {
+      audioToStop.pause();
+      audioToStop.currentTime = 0;
+      if (activeAudio === audioToStop) {
+        activeAudio = null;
+      }
+    });
   }
 
   function isDesktopLetterMode() {
@@ -454,7 +709,8 @@
     letterDate.textContent = letter.date || "";
     letterCard.dataset.recipientName = letter.recipient || "Carta";
 
-    requestAnimationFrame(fitLetterTypography);
+    setupRiddle(letter.riddle);
+    requestAnimationFrame(() => fitLetterTypography(false));
   }
 
   function padTwo(value) {
@@ -517,13 +773,14 @@
 
     clearError();
 
-    if (Date.now() < UNLOCK_TIMESTAMP) {
+    if (ENABLE_UNLOCK_LOCK && Date.now() < UNLOCK_TIMESTAMP) {
       showLockCountdown(code);
       return;
     }
 
     stopCountdown();
     renderLetter(letter);
+    startLetterAudio(letter.audio);
 
     gateView.classList.remove("view--active");
     gateView.hidden = true;
@@ -534,6 +791,7 @@
   }
 
   function returnToGate() {
+    fadeOutLetterAudio();
     delete document.body.dataset.theme;
     themeBackdrop.innerHTML = "";
 
@@ -568,6 +826,43 @@
   });
 
   backBtn.addEventListener("click", returnToGate);
+
+  riddleForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!activeRiddle) return;
+
+    const answer = normalizeText(riddleInput.value);
+    if (!answer) {
+      riddleFeedback.textContent = "Escribe una respuesta para desbloquear.";
+      riddleOverlay.classList.remove("is-error");
+      void riddleOverlay.offsetWidth;
+      riddleOverlay.classList.add("is-error");
+      riddleInput.focus();
+      return;
+    }
+
+    const keywords = (activeRiddle.keywords || []).map(normalizeText);
+    const isMatch = keywords.some((kw) => kw && answer.includes(kw));
+
+    if (!isMatch) {
+      riddleFeedback.textContent = "Esa no es la respuesta, inténtalo de nuevo.";
+      riddleOverlay.classList.remove("is-error");
+      void riddleOverlay.offsetWidth;
+      riddleOverlay.classList.add("is-error");
+      riddleInput.focus();
+      return;
+    }
+
+    riddleFeedback.textContent = "";
+    unlockRiddle();
+  });
+
+  riddleInput.addEventListener("input", () => {
+    if (riddleFeedback.textContent) {
+      riddleFeedback.textContent = "";
+      riddleOverlay.classList.remove("is-error");
+    }
+  });
 
   function cleanupPrintState(prevTitle) {
     document.body.classList.remove("is-printing-fit");

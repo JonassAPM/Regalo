@@ -108,24 +108,53 @@
       </div>
 
       <article class="letter-card" aria-labelledby="letter-title">
-        <div id="letter-corners" class="letter-corners" aria-hidden="true"></div>
-        <div id="letter-decor" class="letter-decor" aria-hidden="true"></div>
-        <header class="letter-header">
-          <div id="letter-emblem" class="letter-emblem" aria-hidden="true"></div>
-          <p id="letter-recipient" class="letter-recipient"></p>
-          <h2 id="letter-title" class="letter-title"></h2>
-          <p id="letter-subtitle" class="letter-subtitle"></p>
-        </header>
+        <div id="letter-inner" class="letter-inner letter-inner--locked">
+          <div id="letter-corners" class="letter-corners" aria-hidden="true"></div>
+          <div id="letter-decor" class="letter-decor" aria-hidden="true"></div>
+          <header class="letter-header">
+            <div id="letter-emblem" class="letter-emblem" aria-hidden="true"></div>
+            <p id="letter-recipient" class="letter-recipient"></p>
+            <h2 id="letter-title" class="letter-title"></h2>
+            <p id="letter-subtitle" class="letter-subtitle"></p>
+          </header>
 
-        <div class="letter-divider" aria-hidden="true"></div>
+          <div class="letter-divider" aria-hidden="true"></div>
 
-        <div id="letter-body" class="letter-body"></div>
+          <div id="letter-body" class="letter-body"></div>
 
-        <footer class="letter-footer">
-          <p id="letter-signature" class="letter-signature"></p>
-          <span id="letter-date" class="letter-date"></span>
-        </footer>
-        <div id="letter-footer-ornament" class="letter-footer-ornament" aria-hidden="true"></div>
+          <footer class="letter-footer">
+            <p id="letter-signature" class="letter-signature"></p>
+            <span id="letter-date" class="letter-date"></span>
+          </footer>
+          <div id="letter-footer-ornament" class="letter-footer-ornament" aria-hidden="true"></div>
+        </div>
+
+        <div id="riddle-overlay" class="riddle-overlay">
+          <div class="riddle-card">
+            <div class="riddle-lock-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="4.5" y="10.5" width="15" height="10.5" rx="3" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.12" />
+                <path d="M8 10.5V7C8 4.79 9.79 3 12 3C14.21 3 16 4.79 16 7V10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <circle cx="12" cy="15.5" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <p class="riddle-tag">Adivinanza · Completa para leer</p>
+            <p id="riddle-prompt" class="riddle-prompt"></p>
+            <form id="riddle-form" class="riddle-form" novalidate>
+              <label for="riddle-input" class="sr-only">Respuesta a la adivinanza</label>
+              <input
+                id="riddle-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Escribe tu respuesta..."
+                required
+              />
+              <p id="riddle-feedback" class="riddle-feedback" role="alert" aria-live="polite"></p>
+              <button type="submit" class="btn-riddle">Desbloquear carta</button>
+            </form>
+          </div>
+        </div>
       </article>
     </section>
   </main>
