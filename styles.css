@@ -369,6 +369,76 @@ body {
   box-shadow: 0 1px 0 var(--border-color);
 }
 
+/* Aviso de bloqueo por fecha + cuenta regresiva */
+.lock-notice {
+  margin-top: 20px;
+  padding: 18px 16px;
+  border-radius: var(--radius-input);
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: fadeSlideIn 0.35s var(--ease-smooth) forwards;
+}
+
+.lock-notice[hidden] {
+  display: none;
+}
+
+.lock-notice__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-color);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.lock-notice__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.countdown-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.countdown-cell {
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.countdown-value {
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.countdown-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
 /* ==========================================================================
    VISTA DE CARTA
    ========================================================================== */

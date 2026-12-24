@@ -7,6 +7,16 @@
   const codeFeedback = document.getElementById("code-feedback");
   const backBtn = document.getElementById("back-btn");
   const downloadPdfBtn = document.getElementById("download-pdf-btn");
+  const lockNotice = document.getElementById("lock-notice");
+  const cdDays = document.getElementById("cd-days");
+  const cdHours = document.getElementById("cd-hours");
+  const cdMinutes = document.getElementById("cd-minutes");
+  const cdSeconds = document.getElementById("cd-seconds");
+
+  // 25 de diciembre de 2026 a las 00:00:00 hora Colombia (UTC-5)
+  const UNLOCK_TIMESTAMP = Date.parse("2026-12-25T00:00:00-05:00");
+  let countdownTimerId = null;
+  let pendingLockedCode = null;
 
   const themeBackdrop = document.getElementById("theme-backdrop");
   const letterCard = document.querySelector(".letter-card");
@@ -447,16 +457,72 @@
     requestAnimationFrame(fitLetterTypography);
   }
 
+  function padTwo(value) {
+    return String(Math.max(0, value)).padStart(2, "0");
+  }
+
+  function stopCountdown() {
+    if (countdownTimerId !== null) {
+      clearInterval(countdownTimerId);
+      countdownTimerId = null;
+    }
+    pendingLockedCode = null;
+    lockNotice.hidden = true;
+  }
+
+  function updateCountdownDisplay() {
+    const remainingMs = UNLOCK_TIMESTAMP - Date.now();
+
+    if (remainingMs <= 0) {
+      const codeToOpen = pendingLockedCode;
+      stopCountdown();
+      if (codeToOpen) {
+        openLetter(codeToOpen);
+      }
+      return;
+    }
+
+    const totalSeconds = Math.floor(remainingMs / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    cdDays.textContent = padTwo(days);
+    cdHours.textContent = padTwo(hours);
+    cdMinutes.textContent = padTwo(minutes);
+    cdSeconds.textContent = padTwo(seconds);
+  }
+
+  function showLockCountdown(code) {
+    pendingLockedCode = code;
+    lockNotice.hidden = false;
+    updateCountdownDisplay();
+
+    if (countdownTimerId !== null) {
+      clearInterval(countdownTimerId);
+    }
+    countdownTimerId = setInterval(updateCountdownDisplay, 1000);
+  }
+
   function openLetter(code) {
     const letters = window.LETTERS || {};
     const letter = letters[code];
 
     if (!letter) {
+      stopCountdown();
       showError("Ese código no coincide con ninguna carta.");
       return;
     }
 
     clearError();
+
+    if (Date.now() < UNLOCK_TIMESTAMP) {
+      showLockCountdown(code);
+      return;
+    }
+
+    stopCountdown();
     renderLetter(letter);
 
     gateView.classList.remove("view--active");
@@ -479,6 +545,7 @@
 
     codeInput.value = "";
     clearError();
+    stopCountdown();
     codeInput.focus();
   }
 
