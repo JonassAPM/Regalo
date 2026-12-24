@@ -13,44 +13,40 @@ window.LETTERS = {
     theme: "gordita",
     badge: "Edición Tulipán · 0224",
     recipient: "Gordita",
-    title: "Un pedacito de cariño guardado aquí",
-    subtitle: "Boceto inicial — listo para personalizar cuando quieras.",
+    title: "La guapota",
+    subtitle: "",
     paragraphs: [
-      "Hola, Gordita.",
-      "Este espacio fue creado especialmente para ti. Aquí irá la carta completa con todo lo que quiero decirte, recordar juntos y celebrar.",
-      "Por ahora es un boceto funcional para comprobar que tu código abre exactamente tu rincón y con tu propio estilo."
+      "Gordita, quería decirte lo mucho que te aprecio y lo importante que eres para mí. Ya te he dicho que para mí eres prácticamente una hermana y mi familia, por eso eres, de verdad, una de las mejores personas que conozco.",
+      "Sé que a veces cargas con tus problemas y que te pesan, pero quiero recordarte que tienes un corazón enorme e inquebrantable y una bondad que no se encuentra fácil. Gracias por estar siempre ahí cuando más lo he necesitado, y sobre todo gracias por haberme aguantado todo este año, incluso con mis arranques de idiotez. Te quiero con todo mi corazón. Eres una excelente amiga y sé que siempre vas a contar conmigo, así como yo siempre voy a contar contigo."
     ],
-    signature: "Con todo mi cariño,",
-    date: "Carta #01"
+    signature: "Jonatan",
+    date: ""
   },
 
   "2402": {
     theme: "myriam",
     badge: "Edición Real · 2402",
-    recipient: "Mamá Myriam",
-    title: "Gracias por estar siempre",
-    subtitle: "Boceto inicial — listo para llenar con tus palabras.",
+    recipient: "Hermana Myriam",
+    title: "Gracias por hacerme sentir un hogar",
+    subtitle: "",
     paragraphs: [
-      "Querida mamá Myriam,",
-      "Esta carta guarda un espacio pensado solo para ti, con una estética tranquila, sobria y cálida.",
-      "Más adelante editaremos este texto con el mensaje definitivo para que puedas leerlo siempre que quieras."
+      "Hermana Myriam, quería tomarme un momento para decirle lo agradecido que estoy con usted por todo este año. Gracias de verdad por su amabilidad, por la forma de tratarme y por hacerme sentir siempre como si estuviera en mi propia casa.",
+      "Usted se ha vuelto una persona demasiado importante para mí. Me hace reír un montón con su forma de ser y tiene un corazón enorme, y por eso mismo le he agarrado un cariño muy grande. Hoy la siento como parte de mi familia, la madre de dos de las mejores mujeres que conozco. Simplemente quería que lo supiera y darle las gracias por estar en mi vida."
     ],
-    signature: "Con mucho amor,",
-    date: "Carta #02"
+    signature: "Jonatan",
+    date: ""
   },
 
   "2423": {
     theme: "lumi",
     badge: "Reino de Corona · 2423",
     recipient: "Lumi",
-    title: "Una nota bajo tu propio cielo",
-    subtitle: "Boceto inicial — diseño propio para Lumi.",
+    title: "Mi bobita bella",
+    subtitle: "",
     paragraphs: [
-      "Hola, Lumi.",
-      "Tu código desbloquea esta carta con su propia paleta y detalles pensados exclusivamente para ti.",
-      "Cuando estemos listos, reemplazaremos este borrador por la carta final."
+      "No sé si quieres saber; si es así dime, si no, tranquila."
     ],
-    signature: "Con afecto,",
-    date: "Carta #03"
+    signature: "Jonatan",
+    date: ""
   }
 };
